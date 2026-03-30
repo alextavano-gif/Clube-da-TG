@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clube da TG | Emagrecedores e Peptídeos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Reset & Variables */
+        :root {
+            --primary: #0B3D2E;
+            --secondary: #2ECC71;
+            --bg-white: #FFFFFF;
+            --bg-light: #F5F5F5;
+            --btn-color: #27AE60;
+            --btn-hover: #219653;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3 { color: var(--primary); }
+        h2 { font-size: 2.5rem; text-align: center; margin-bottom: 3rem; }
+        .subtitle { text-align: center; color: var(--text-light); margin-top: -2rem; margin-bottom: 3rem; }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        section:nth-child(even) {
+            background-color: var(--bg-white);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background-color: var(--btn-color);
+            color: var(--bg-white);
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--btn-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--secondary);
+            color: var(--primary);
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: var(--bg-white);
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i { color: var(--secondary); }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--bg-white);
+            text-decoration: none;
+            font-weight: 400;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        nav a:hover { color: var(--secondary); }
+
+        .mobile-menu-btn {
+            display: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero */
+        #hero {
+            height: 100vh;
+            background: linear-gradient(rgba(11, 61, 46, 0.8), rgba(11, 61, 46, 0.9)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop') center/cover;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--bg-white);
+            padding-top: 80px;
+        }
+
+        #hero h1 {
+            color: var(--bg-white);
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        #hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: #e0e0e0;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Cards Grid */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        /* Products */
+        .product-card {
+            background: var(--bg-white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .product-card:hover { transform: translateY(-10px); }
+
+        .product-img {
+            height: 200px;
+            background-color: #eee;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .product-content { padding: 25px; }
+        .product-content h3 { margin-bottom: 10px; font-size: 1.4rem; }
+        .product-content .tag {
+            display: inline-block;
+            background: rgba(46, 204, 113, 0.1);
+            color: var(--btn-color);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        .product-content p { font-size: 0.95rem; color: var(--text-light); margin-bottom: 15px; }
+        .product-content ul { list-style: none; margin-bottom: 20px; }
+        .product-content ul li {
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .product-content ul li i { color: var(--secondary); }
+
+        /* Benefícios */
+        .benefit-card {
+            background: var(--bg-white);
+            padding: 40px 30px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        .benefit-card i {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        .benefit-card h3 { margin-bottom: 15px; }
+
+        /* Calculadoras */
+        .calc-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .calc-tab {
+            padding: 10px 20px;
+            background: var(--bg-white);
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+        .calc-tab.active {
+            background: var(--primary);
+            color: var(--bg-white);
+            border-color: var(--primary);
+        }
+        .calc-content {
+            display: none;
+            background: var(--bg-white);
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .calc-content.active { display: block; animation: fadeIn 0.5s; }
+        
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--primary); }
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        .form-control:focus { outline: none; border-color: var(--secondary); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        
+        .result-box {
+            margin-top: 30px;
+            padding: 25px;
+            background: rgba(46, 204, 113, 0.1);
+            border-left: 5px solid var(--secondary);
+            border-radius: 0 12px 12px 0;
+            display: none;
+        }
+        .result-box.show { display: block; animation: fadeIn 0.5s; }
+        .result-box h4 { color: var(--primary); margin-bottom: 12px; font-size: 1.3rem; }
+        .result-value { font-size: 2.2rem; font-weight: 700; color: var(--btn-color); margin-bottom: 8px; }
+        .result-subtitle { font-size: 1rem; color: var(--text-light); margin-bottom: 15px; }
+
+        .risk-alert {
+            background: #fff3cd;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 0.95rem;
+        }
+
+        .tip-list { list-style: none; }
+        .tip-list li { margin-bottom: 10px; display: flex; align-items: flex-start; gap: 10px; }
+
+        .download-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .download-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .download-card:hover { transform: translateY(-5px); }
+        .download-card i { font-size: 3rem; color: var(--secondary); margin-bottom: 15px; }
+        .download-card h4 { margin-bottom: 8px; }
+        .download-card p { color: var(--text-light); font-size: 0.95rem; margin-bottom: 20px; }
+
+        .meal-plan { margin-top: 20px; }
+        .meal { background: white; padding: 15px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #eee; }
+        .meal h5 { color: var(--primary); margin-bottom: 5px; }
+        .meal p { font-size: 0.9rem; color: var(--text-light); }
+        .disclaimer { font-size: 0.8rem; color: #999; margin-top: 15px; font-style: italic; }
+
+        /* Dicas */
+        .tip-card {
+            background: var(--primary);
+            color: white;
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        .tip-card h3 { color: var(--secondary); margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .tip-card p { color: #e0e0e0; font-size: 0.95rem; }
+
+        /* Galeria */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .gallery-item {
+            height: 250px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            position: relative;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            padding: 20px;
+            color: white;
+            font-weight: 600;
+        }
+
+        /* Depoimentos */
+        .testimonial-card {
+            background: var(--bg-white);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        .testi-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            object-fit: cover;
+            border: 3px solid var(--secondary);
+        }
+        .stars { color: #f1c40f; margin-bottom: 15px; }
+        .testimonial-card p { font-style: italic; color: var(--text-light); margin-bottom: 20px; }
+        .testimonial-card h4 { color: var(--primary); }
+
+        /* CTA Section */
+        #cta {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+        #cta h2 { color: white; margin-bottom: 20px; }
+        #cta p { font-size: 1.2rem; margin-bottom: 40px; color: #e0e0e0; }
+        #cta .btn { font-size: 1.2rem; padding: 15px 40px; }
+
+        /* Footer */
+        footer {
+            background: #052219;
+            color: #aaa;
+            padding: 60px 0 20px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-col h3 { color: white; margin-bottom: 20px; font-size: 1.2rem; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a { color: #aaa; text-decoration: none; transition: var(--transition); }
+        .footer-col ul li a:hover { color: var(--secondary); }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+        }
+
+        /* Floating WhatsApp */
+        .float-wa {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .float-wa:hover { transform: scale(1.1); }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            will-change: opacity, visibility;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            #hero h1 { font-size: 2.5rem; }
+            .nav-container ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--primary);
+                flex-direction: column;
+                padding: 20px;
+                text-align: center;
+            }
+            .nav-container ul.show { display: flex; }
+            .nav-container ul li { margin-bottom: 15px; }
+            .mobile-menu-btn { display: block; }
+            .form-row { grid-template-columns: 1fr; }
+            .calc-content { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo"><img src="logo.png" style="height:120px;"> CLUBE DA TG</a>
+            <div class="mobile-menu-btn" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></div>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#hero">Início</a></li>
+                    <li><a href="#produtos">Produtos</a></li>
+                    <li><a href="#beneficios">Benefícios</a></li>
+                    <li><a href="#calculadoras">Calculadoras</a></li>
+                    <li><a href="#dicas">Dicas</a></li>
+                    <li><a href="#depoimentos">Depoimentos</a></li>
+                    <li><a href="#cta" class="btn" style="padding: 8px 20px;">Fale no WhatsApp</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="hero">
+        <div class="container fade-in-section">
+            <h1>Transforme Seu Corpo com Tecnologia e Ciência</h1>
+            <p>Descubra o poder dos peptídeos e emagrecedores de alta performance. Emagrecimento inteligente, rápido e seguro, focado em resultados reais.</p>
+            <a href="#produtos" class="btn">Quero Emagrecer Agora</a>
+        </div>
+    </section>
+
+    <!-- Produtos -->
+    <section id="produtos">
+        <div class="container">
+            <h2>Informações sobre os Produtos</h2>
+            <p class="subtitle">A ciência a favor do seu melhor shape</p>
+            
+            <div class="grid-3">
+                <!-- Produto 1 -->
+                <div class="product-card fade-in-section">
+                    <div class="product-img" style="background-image: url('tierzepatida.png');"></div>
+                    <div class="product-content">
+                        <span class="tag">Emagrecimento</span>
+                        <h3>Tirzepatida</h3>
+                        <p> É um agonista duplo dos receptores GIP e GLP-1, hormônios naturais que regulam o apetite, a saciedade e o metabolismo. Atua reduzindo a fome e retardando o esvaziamento gástrico, favorecendo perda de peso de forma consistente.</p>
+                        <ul>
+                            <li><i class="fa-solid fa-check-circle"></i> Reduz significativamente o apetite</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Retarda o esvaziamento gástrico</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Auxilia no controle da insulina</li>
+                        </ul>
+                        <a href="#cta" class="btn btn-outline" style="width: 100%;">Saber Mais</a>
+                    </div>
+                </div>
+
+                <!-- Produto 2 -->
+                <div class="product-card fade-in-section" style="transition-delay: 0.1s;">
+                    <div class="product-img" style="background-image: url('Retatrutida.png');"></div>
+                    <div class="product-content">
+                        <span class="tag">Queima de Gordura</span>
+                        <h3>Retatrutida</h3>
+                        <p>É um medicamento inovador que atua como agonista triplo dos receptores GLP-1, GIP e glucagon, promovendo ação metabólica mais ampla. Atua no controle do apetite, melhora da glicose e aumento do gasto energético.</p>
+                        <ul>
+                            <li><i class="fa-solid fa-check-circle"></i> Reduz o apetite e aumenta a saciedade</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Melhora o controle da glicose no sangue</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Aumenta o gasto energético e a queima de gordura</li>
+                        </ul>
+                        <a href="#cta" class="btn btn-outline" style="width: 100%;">Saber Mais</a>
+                    </div>
+                </div>
+
+                <!-- Produto 3 -->
+                <div class="product-card fade-in-section" style="transition-delay: 0.2s;">
+                   <div class="product-img" style="background-image: url('Ghk-cu.png');">></div>
+                    <div class="product-content">
+                        <span class="tag">Regeneração e Cicatrização,</span>
+                        <h3>GHK-Cu (peptídeo de cobre)</h3>
+                        <p>É um pequeno peptídeo natural presente no corpo humano que se liga ao cobre e atua diretamente em processos de regeneração, reparo celular e equilíbrio dos tecidos. Seu efeito está relacionado à melhora da saúde da pele, cabelo e funções celulares.</p>
+                        <ul>
+                            <li><i class="fa-solid fa-check-circle"></i> Estimula a regeneração e firmeza da pele</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Possui ação anti-inflamatória e cicatrizante</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Contribui para a saúde capilar e celular</li>
+                        </ul>
+                        <a href="#cta" class="btn btn-outline" style="width: 100%;">Saber Mais</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefícios -->
+    <section id="beneficios">
+        <div class="container">
+            <h2>Por que escolher o Clube da TG?</h2>
+            <p class="subtitle">Diferenciais que garantem o seu resultado</p>
+            
+            <div class="grid-4">
+                <div class="benefit-card fade-in-section">
+                    <i class="fa-solid fa-fire-flame-curved"></i>
+                    <h3>Metabolismo Acelerado</h3>
+                    <p>Nossos protocolos otimizam a queima calórica mesmo em repouso.</p>
+                </div>
+                <div class="benefit-card fade-in-section" style="transition-delay: 0.1s;">
+                    <i class="fa-solid fa-ban"></i>
+                    <h3>Redução do Apetite</h3>
+                    <p>Controle a compulsão alimentar e a fome emocional com facilidade.</p>
+                </div>
+                <div class="benefit-card fade-in-section" style="transition-delay: 0.2s;">
+                    <i class="fa-solid fa-bolt"></i>
+                    <h3>Mais Energia</h3>
+                    <p>Disposição o dia todo para seus treinos e rotina de trabalho.</p>
+                </div>
+                <div class="benefit-card fade-in-section" style="transition-delay: 0.3s;">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <h3>Resultados Comprovados</h3>
+                    <p>Ciência aplicada para garantir que você atinja sua meta no menor tempo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculadoras (AGORA COM AS NOVAS FERRAMENTAS SOLICITADAS) -->
+    <section id="calculadoras">
+        <div class="container">
+            <h2>Ferramentas de Alta Performance</h2>
+            <p class="subtitle">Calcule suas necessidades diárias + composição corporal + downloads exclusivos</p>
+
+            <div class="calc-tabs">
+                <div class="calc-tab active" onclick="switchCalc('tmb')">Gasto Calórico</div>
+                <div class="calc-tab" onclick="switchCalc('agua')">Consumo de Água</div>
+                <div class="calc-tab" onclick="switchCalc('macros')">Plano alimentar</div>
+                <!-- NOVAS ABAS INSERIDAS AQUI -->
+                <div class="calc-tab" onclick="switchCalc('imc')">IMC & Riscos à Saúde</div>
+                <div class="calc-tab" onclick="switchCalc('bio')">Composição Corporal</div>
+                <div class="calc-tab" onclick="switchCalc('recursos')">Materiais para Download</div>
+            </div>
+
+            <!-- Calc TMB (mantido original) -->
+            <div id="calc-tmb" class="calc-content active fade-in-section">
+                <h3 style="margin-bottom: 20px;">Calculadora de Taxa Metabólica Basal</h3>
+                <form id="form-tmb" onsubmit="calcTMB(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Peso (kg)</label>
+                            <input type="number" id="tmb-peso" class="form-control" required step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label>Altura (cm)</label>
+                            <input type="number" id="tmb-altura" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Idade</label>
+                            <input type="number" id="tmb-idade" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Sexo</label>
+                            <select id="tmb-sexo" class="form-control" required>
+                                <option value="m">Homem</option>
+                                <option value="f">Mulher</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Nível de Atividade</label>
+                        <select id="tmb-atividade" class="form-control" required>
+                            <option value="1.2">Sedentário (pouco ou nenhum exercício)</option>
+                            <option value="1.375">Levemente ativo (exercício leve 1-3 dias/semana)</option>
+                            <option value="1.55">Moderadamente ativo (exercício moderado 3-5 dias/semana)</option>
+                            <option value="1.725">Muito ativo (exercício pesado 6-7 dias/semana)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Calcular Gasto Calórico</button>
+                </form>
+                <div id="res-tmb" class="result-box">
+                    <h4>Seu Gasto Calórico Diário Estimado:</h4>
+                    <div class="result-value"><span id="tmb-val">0</span> kcal/dia</div>
+                    <p style="margin-top: 10px; color: var(--text-light);">Esta é a quantidade de calorias que seu corpo queima por dia para manter o peso atual.</p>
+                </div>
+            </div>
+
+            <!-- Calc Agua (mantido original) -->
+            <div id="calc-agua" class="calc-content fade-in-section">
+                <h3 style="margin-bottom: 20px;">Calculadora de Hidratação</h3>
+                <form id="form-agua" onsubmit="calcAgua(event)">
+                    <div class="form-group">
+                        <label>Seu Peso (kg)</label>
+                        <input type="number" id="agua-peso" class="form-control" required step="0.1">
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Calcular Água</button>
+                </form>
+                <div id="res-agua" class="result-box">
+                    <h4>Sua Meta Diária de Água:</h4>
+                    <div class="result-value"><span id="agua-val">0</span> Litros/dia</div>
+                    <p style="margin-top: 10px; color: var(--text-light);">A hidratação correta é fundamental para a metabolização da gordura e funcionamento dos peptídeos.</p>
+                </div>
+            </div>
+
+            <!-- Calc Macros (mantido original) -->
+            <div id="calc-macros" class="calc-content fade-in-section">
+                <h3 style="margin-bottom: 20px;">Calculadora de Macros e Plano Alimentar</h3>
+                <form id="form-macros" onsubmit="calcMacros(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Peso (kg)</label>
+                            <input type="number" id="mac-peso" class="form-control" required step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label>Altura (cm)</label>
+                            <input type="number" id="mac-altura" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Idade</label>
+                            <input type="number" id="mac-idade" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Sexo</label>
+                            <select id="mac-sexo" class="form-control" required>
+                                <option value="m">Homem</option>
+                                <option value="f">Mulher</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nível de Atividade</label>
+                            <select id="mac-atividade" class="form-control" required>
+                                <option value="1.2">Sedentário</option>
+                                <option value="1.55">Moderado</option>
+                                <option value="1.725">Ativo</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Objetivo</label>
+                            <select id="mac-objetivo" class="form-control" required>
+                                <option value="emagrecimento">Emagrecimento Rápido (-20% kcal)</option>
+                                <option value="definicao">Definição Muscular (-10% kcal)</option>
+                                <option value="manutencao">Manutenção (0% kcal)</option>
+                                <option value="massa">Ganho de Massa (+15% kcal)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Gerar Plano</button>
+                </form>
+                
+                <div id="res-macros" class="result-box" style="background: transparent; border: none; padding: 0;">
+                    <div style="background: var(--primary); color: white; padding: 20px; border-radius: 8px; margin-top: 20px;">
+                        <h4 style="color: var(--secondary);">Suas Metas Diárias</h4>
+                        <div style="font-size: 1.5rem; font-weight: bold; margin-bottom: 15px;"><span id="mac-kcal">0</span> kcal</div>
+                        <div class="grid-3" style="gap: 15px;">
+                            <div style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; text-align: center;">
+                                <div style="font-size: 0.9rem; color: #ccc;">Proteínas</div>
+                                <div style="font-weight: bold; font-size: 1.2rem;"><span id="mac-prot">0</span>g</div>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; text-align: center;">
+                                <div style="font-size: 0.9rem; color: #ccc;">Carboidratos</div>
+                                <div style="font-weight: bold; font-size: 1.2rem;"><span id="mac-carb">0</span>g</div>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; text-align: center;">
+                                <div style="font-size: 0.9rem; color: #ccc;">Gorduras</div>
+                                <div style="font-weight: bold; font-size: 1.2rem;"><span id="mac-fat">0</span>g</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="meal-plan">
+                        <h4 style="margin: 20px 0 10px; color: var(--primary);">Sugestão de Cardápio Base</h4>
+                        <div id="meal-plan-content">
+                            <!-- Injetado via JS -->
+                        </div>
+                        <p class="disclaimer">⚠️ Atenção: Esta é uma estimativa matemática baseada nos seus dados. Não substitui a consulta com um nutricionista profissional.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NOVA CALCULADORA: IMC & Riscos à Saúde -->
+            <div id="calc-imc" class="calc-content fade-in-section">
+                <h3 style="margin-bottom: 20px;">Calculadora de IMC + Riscos à Saúde</h3>
+                <form id="form-imc" onsubmit="calcIMC(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Peso (kg)</label>
+                            <input type="number" id="imc-peso" class="form-control" required step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label>Altura (cm)</label>
+                            <input type="number" id="imc-altura" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Sexo</label>
+                            <select id="imc-sexo" class="form-control" required>
+                                <option value="m">Homem</option>
+                                <option value="f">Mulher</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Idade</label>
+                            <input type="number" id="imc-idade" class="form-control" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Calcular IMC e Riscos</button>
+                </form>
+                <div id="res-imc" class="result-box">
+                    <h4>Seu Índice de Massa Corporal (IMC):</h4>
+                    <div class="result-value"><span id="imc-val">0</span></div>
+                    <div id="imc-class" style="font-size: 1.1rem; font-weight: 600; margin-bottom: 15px;"></div>
+                    
+                    <div style="margin: 20px 0;">
+                        <strong>Peso Ideal Estimado (fórmula Devine):</strong><br>
+                        <span id="peso-ideal" class="result-value" style="font-size: 1.6rem;"></span> kg
+                    </div>
+
+                    <div id="risk-alert-imc" class="risk-alert"></div>
+
+                    <h4 style="margin-top: 25px;">Dicas para melhorar sua saúde e atingir o peso ideal:</h4>
+                    <ul id="dicas-imc" class="tip-list"></ul>
+                </div>
+            </div>
+
+            <!-- NOVA CALCULADORA: Composição Corporal (Bioimpedância Estimada) -->
+            <div id="calc-bio" class="calc-content fade-in-section">
+                <h3 style="margin-bottom: 20px;">Calculadora de Composição Corporal<br><small style="font-size:0.9rem;color:#666;">Fórmula precisa e simples)</small></h3>
+                <form id="form-bio" onsubmit="calcBio(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Peso (kg)</label>
+                            <input type="number" id="bio-peso" class="form-control" required step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label>Altura (cm)</label>
+                            <input type="number" id="bio-altura" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Pescoço (cm)</label>
+                            <input type="number" id="bio-pescoco" class="form-control" required step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label id="label-cintura">Cintura / Abdômen (cm)</label>
+                            <input type="number" id="bio-cintura" class="form-control" required step="0.1">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Sexo</label>
+                            <select id="bio-sexo" class="form-control" required onchange="toggleHipField()">
+                                <option value="m">Homem</option>
+                                <option value="f">Mulher</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="hip-group">
+                            <label>Quadril (cm)</label>
+                            <input type="number" id="bio-quadril" class="form-control" step="0.1">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Calcular % de Gordura Corporal</button>
+                </form>
+
+                <div id="res-bio" class="result-box">
+                    <h4>Resultados da Composição Corporal</h4>
+                    
+                    <div class="grid-3" style="gap:15px; margin-bottom:25px;">
+                        <div style="text-align:center;">
+                            <div style="font-size:0.9rem;color:#666;">% Gordura Corporal</div>
+                            <div id="bf-val" class="result-value" style="font-size:2rem;"></div>
+                            <div id="bf-class" style="font-weight:600;"></div>
+                        </div>
+                        <div style="text-align:center;">
+                            <div style="font-size:0.9rem;color:#666;">Massa Magra</div>
+                            <div id="lean-val" class="result-value" style="font-size:1.8rem;"></div>
+                        </div>
+                        <div style="text-align:center;">
+                            <div style="font-size:0.9rem;color:#666;">Massa Gorda</div>
+                            <div id="fat-val" class="result-value" style="font-size:1.8rem;"></div>
+                        </div>
+                    </div>
+
+                    <div style="background:rgba(255,255,255,0.8);padding:15px;border-radius:8px;margin-bottom:20px;">
+                        <strong>Estimativa de Água Corporal:</strong> <span id="agua-corporal" class="result-value" style="font-size:1.5rem;display:inline-block;"></span> litros
+                    </div>
+
+                    <div id="risk-alert-bio" class="risk-alert"></div>
+
+                    <h4>Sintomas comuns quando a gordura corporal está elevada:</h4>
+                    <ul id="sintomas-bio" class="tip-list"></ul>
+
+                    <div style="margin-top:25px;">
+                        <strong>Dica Clube da TG:</strong> Reduza o % de gordura corporal em até 1-2% por semana combinando Tirzepatida + treino de força + déficit calórico controlado.
+                    </div>
+                </div>
+            </div>
+
+            <!-- NOVA ABA: Materiais para Download -->
+            <div id="calc-recursos" class="calc-content fade-in-section">
+                <h3 style="margin-bottom: 40px; text-align:center;">
+  Materiais Exclusivos para Download
+</h3>
+
+<p class="subtitle" style="margin-bottom:30px;">
+  Apoio completo para quem usa Tirzepatida e peptídeos
+</p>
+                
+             <div class="download-grid">
+    <!-- Cardápio Tirzepatida -->
+    <div class="download-card">
+        <i class="fa-solid fa-utensils"></i>
+        <h4>Cardápio Completo para Tirzepatida</h4>
+        <p>30 dias de refeições otimizadas para reduzir fome, preservar músculo e maximizar a perda de gordura.</p>
+        
+        <a href="https://drive.google.com/uc?export=download&id=1jVRY-4wwNkJIoEB3b9dfRCHoxEHNCzwj" 
+           download="Cardapio-Completo-Tirzepatida.pdf" 
+           class="btn" 
+           style="width:100%;">
+            Baixar PDF (Grátis)
+        </a>
+    </div>
+</div>
+                    
+                   <!-- Dicas de Treino -->
+<div class="download-card">
+    <i class="fa-solid fa-dumbbell"></i>
+    <h4>Dicas de Treino + Protocolo de Força</h4>
+    <p>Planilha de treino 5x/semana + cardio. Ideal para emagrecimento saudável e duradouro.</p>
+    
+    <a href="https://drive.google.com/uc?export=download&id=1ngzfypTco7I4YS-OyvvnASohtrm7sUxd" 
+       download="Dicas-de-Treino-Protocolo-de-Forca.pdf" 
+       class="btn" 
+       style="width:100%;">
+        Baixar PDF (Grátis)
+    </a>
+</div>
+                    
+   <!-- Guia de Peptídeos -->
+<div class="download-card">
+    <i class="fa-solid fa-dna"></i>
+    <h4>Guia Completo de Peptídeos</h4>
+    <p>Como usar Tirzepatida, Retatrutida, GHK-CU, BPC-157, Ipamorelin, CJC-1295, Tesamorelin + posologia, efeitos, cuidados e informações de protocolos.</p>
+    
+    <a href="https://drive.google.com/uc?export=download&id=1FTclA8pLIWtjGwiwV4L3D8HpYsRbYOR5" 
+       download="Guia-Completo-de-Peptideos.pdf" 
+       class="btn" 
+       style="width:100%;">
+        Baixar PDF (Grátis)
+    </a>
+</div>
+
+<!-- Guia de Contraindicações Tirzepatida -->
+<div class="download-card">
+    <div style="position: relative; display: inline-block; font-size: 45px;">
+        <!-- Ícone de DNA (base) -->
+        <i class="fa-solid fa-dna" style="color: #333;"></i>
+ 
+        <!-- X vermelho sobreposto no centro -->
+        <i class="fa-solid fa-xmark"
+           style="position: absolute;
+                  top: 50%;
+                  left: 50%;
+                  transform: translate(-45%, -45%);
+                  color: #e74c3c;
+                  font-size: 1.25em;
+                  opacity: 0.95;">
+        </i>
+    </div>
+    
+    <h4>Contraindicações Tirzepatida</h4>
+    <p>Guia rápido sobre contraindicações e cuidados no uso da tirzepatida. 
+       Mais segurança para decisões conscientes no seu tratamento.</p>
+    
+    <a href="https://drive.google.com/uc?export=download&id=1drnPpqD86ctN6-gwU_AWdhYEXWacAmFU" 
+       download="Contraindicacoes-Tirzepatida.pdf" 
+       class="btn" 
+       style="width:100%;">
+        Baixar PDF (Grátis)
+    </a>
+</div>                
+                <p class="disclaimer" style="text-align:center;margin-top:30px;">Os arquivos são enviados automaticamente para o seu e-mail após o download. Qualquer dúvida, fale com nosso time no WhatsApp.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dicas (mantido original) -->
+    <section id="dicas">
+        <div class="container">
+            <h2>Dicas de Nutrição</h2>
+            <p class="subtitle">Potencialize o efeito dos seus protocolos</p>
+            
+            <div class="grid-4">
+                <div class="tip-card fade-in-section">
+                    <h3><i class="fa-solid fa-droplet"></i> Hidratação</h3>
+                    <p>Beba água constantemente. A lipólise (queima de gordura) necessita de água para acontecer de forma eficiente.</p>
+                </div>
+                <div class="tip-card fade-in-section" style="transition-delay: 0.1s;">
+                    <h3><i class="fa-solid fa-drumstick-bite"></i> Proteína Alta</h3>
+                    <p>Ao usar emagrecedores que reduzem a fome, priorize a proteína para não perder massa muscular durante o processo.</p>
+                </div>
+                <div class="tip-card fade-in-section" style="transition-delay: 0.2s;">
+                    <h3><i class="fa-solid fa-ban"></i> Zero Açúcar</h3>
+                    <p>Corte açúcares refinados. Eles causam picos de insulina que bloqueiam a ação de queima de gordura dos peptídeos.</p>
+                </div>
+                <div class="tip-card fade-in-section" style="transition-delay: 0.3s;">
+                    <h3><i class="fa-solid fa-leaf"></i> Comida Real</h3>
+                    <p>Baseie sua dieta em alimentos naturais (carnes, ovos, vegetais, frutas). Evite ultraprocessados inflamatórios.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeria -->
+    <section id="galeria">
+        <div class="container">
+            <h2>Resultados Reais</h2>
+            <p class="subtitle">Acompanhe a evolução de quem confia no Clube da TG</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item fade-in-section">
+                    <img src="Alex.png" alt="Resultado 1">
+                    <div class="gallery-overlay">Menos 20kg em 12 semanas</div>
+                </div>
+                <div class="gallery-item fade-in-section" style="transition-delay: 0.1s;">
+                    <img src="Beth.png" alt="Resultado 2">
+                    <div class="gallery-overlay">Redução de medidas</div>
+                </div>
+                <div class="gallery-item fade-in-section" style="transition-delay: 0.2s;">
+                    <img src="Obesostreino.png" alt="Resultado 3">
+                    <div class="gallery-overlay">Disposição para virar o jogo</div>
+                </div>
+                <div class="gallery-item fade-in-section" style="transition-delay: 0.3s;">
+                    <img src="autoestima.png" alt="Resultado 4">
+                    <div class="gallery-overlay"> Melhor Autoestima </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section id="depoimentos">
+        <div class="container">
+            <h2>O que dizem os membros do clube da TG</h2>
+            
+            <div class="grid-3">
+                <div class="testimonial-card fade-in-section">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop" alt="Carlos" class="testi-img">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p>"Por enquanto não senti muita diferença, mas eu acordei com menos fome, porque geralmente eu acordo querendo comer um boi kkkkk. 12 horas após 1º aplicação. Valeu clube da TG"</p>
+                    <h4>Carlos M., 34 anos</h4>
+                </div>
+                <div class="testimonial-card fade-in-section" style="transition-delay: 0.1s;">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200&auto=format&fit=crop" alt="Ana" class="testi-img">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p>"Gente , bom dia eu fumava a 4 anos e hoje completa 15 dias que parei de fumar após o uso do remédio, simplesmente eu peguei nojo do cigarro kkkkkkkkk."</p>
+                    <h4>Ana P., 28 anos</h4>
+                </div>
+                <div class="testimonial-card fade-in-section" style="transition-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200&auto=format&fit=crop" alt="Roberto" class="testi-img">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+                    <p>"Hoje já se foram 20 kilos graças a Deus. Estava com colesterol alto normalizou, gordura no fígado zerou, pressão alta normalizou, e pré- diabético, agora tudo normal.  E tudo isso graças ao profissionalismo e apoio do clube da TG, Sucesso. 👏👏👏👏"</p>
+                    <h4>Roberto F., 41 anos</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section id="cta">
+        <div class="container fade-in-section">
+            <h2>Pronto para atingir sua melhor versão?</h2>
+            <p>Fale agora com um de nossos especialistas e monte o protocolo ideal para o seu objetivo.</p>
+           <a href="https://wa.me/573144534749" target="_blank" class="btn"><i class="fa-brands fa-whatsapp"></i> Falar no WhatsApp Agora</a>
+        </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" <a href="#" class="logo"><img src="logo.png" style="height:120px;"></i> Clube da TG</a>
+                    <p style="font-size: 0.9rem;">Ciência, tecnologia e performance para transformar o seu corpo de forma segura e eficiente.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#produtos">Informação de Produtos</a></li>
+                        <li><a href="#calculadoras">Calculadoras</a></li>
+                        <li><a href="#depoimentos">Depoimentos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contato</h3>
+                    <ul>
+                        <li><i class="fa-brands fa-whatsapp"></i> 57 314 4534749</li>
+                        <li><i class="fa-regular fa-envelope"></i> clubedatg@gmail.com</li>
+                        <li><i class="fa-brands fa-instagram"></i> @clubedatg</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Clube da TG. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/573144534749" target="_blank" class="float-wa">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            document.getElementById('nav-menu').classList.toggle('show');
+        }
+
+        // Close mobile menu on click
+        document.querySelectorAll('#nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('nav-menu').classList.remove('show');
+            });
+        });
+
+        // Intersection Observer for Fade-In Animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Tabs Logic (atualizado com as novas abas)
+        function switchCalc(tabId) {
+            document.querySelectorAll('.calc-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.calc-content').forEach(c => c.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById('calc-' + tabId).classList.add('active');
+        }
+
+        // Calculadora 1: TMB (mantida original)
+        function calcTMB(e) {
+            e.preventDefault();
+            const peso = parseFloat(document.getElementById('tmb-peso').value);
+            const altura = parseFloat(document.getElementById('tmb-altura').value);
+            const idade = parseInt(document.getElementById('tmb-idade').value);
+            const sexo = document.getElementById('tmb-sexo').value;
+            const atividade = parseFloat(document.getElementById('tmb-atividade').value);
+
+            let tmb = 0;
+            if (sexo === 'm') {
+                tmb = (10 * peso) + (6.25 * altura) - (5 * idade) + 5;
+            } else {
+                tmb = (10 * peso) + (6.25 * altura) - (5 * idade) - 161;
+            }
+
+            const tdee = tmb * atividade;
+            
+            document.getElementById('tmb-val').innerText = Math.round(tdee);
+            document.getElementById('res-tmb').classList.add('show');
+        }
+
+        // Calculadora 2: Água (mantida original)
+        function calcAgua(e) {
+            e.preventDefault();
+            const peso = parseFloat(document.getElementById('agua-peso').value);
+            const litros = (peso * 35) / 1000;
+            
+            document.getElementById('agua-val').innerText = litros.toFixed(1);
+            document.getElementById('res-agua').classList.add('show');
+        }
+
+        // Calculadora 3: Macros (mantida original)
+        function calcMacros(e) {
+            e.preventDefault();
+            const peso = parseFloat(document.getElementById('mac-peso').value);
+            const altura = parseFloat(document.getElementById('mac-altura').value);
+            const idade = parseInt(document.getElementById('mac-idade').value);
+            const sexo = document.getElementById('mac-sexo').value;
+            const atividade = parseFloat(document.getElementById('mac-atividade').value);
+            const objetivo = document.getElementById('mac-objetivo').value;
+
+            let tmb = 0;
+            if (sexo === 'm') {
+                tmb = (10 * peso) + (6.25 * altura) - (5 * idade) + 5;
+            } else {
+                tmb = (10 * peso) + (6.25 * altura) - (5 * idade) - 161;
+            }
+
+            let tdee = tmb * atividade;
+            let caloriasAlvo = tdee;
+            let protPerKg = 2.0;
+            let fatPerKg = 1.0;
+
+            if (objetivo === 'emagrecimento') {
+                caloriasAlvo = tdee * 0.80;
+                protPerKg = 2.2;
+                fatPerKg = 0.8;
+            } else if (objetivo === 'definicao') {
+                caloriasAlvo = tdee * 0.90;
+                protPerKg = 2.2;
+                fatPerKg = 0.9;
+            } else if (objetivo === 'massa') {
+                caloriasAlvo = tdee * 1.15;
+                protPerKg = 1.8;
+                fatPerKg = 1.0;
+            } else {
+                protPerKg = 1.8;
+                fatPerKg = 1.0;
+            }
+
+            const protGrams = peso * protPerKg;
+            const fatGrams = peso * fatPerKg;
+            const protCals = protGrams * 4;
+            const fatCals = fatGrams * 9;
+            const carbCals = caloriasAlvo - (protCals + fatCals);
+            const carbGrams = carbCals > 0 ? carbCals / 4 : 0;
+
+            document.getElementById('mac-kcal').innerText = Math.round(caloriasAlvo);
+            document.getElementById('mac-prot').innerText = Math.round(protGrams);
+            document.getElementById('mac-fat').innerText = Math.round(fatGrams);
+            document.getElementById('mac-carb').innerText = Math.round(carbGrams);
+
+            gerarCardapio(objetivo, Math.round(protGrams), Math.round(carbGrams));
+            document.getElementById('res-macros').classList.add('show');
+        }
+
+        function gerarCardapio(objetivo, prot, carb) {
+            const container = document.getElementById('meal-plan-content');
+            const porcaoProt = Math.round((prot / 4) * 3);
+            const porcaoCarb = Math.round((carb / 3) * 3);
+            let carbText = objetivo === 'emagrecimento' ? 'baixo carbo (ex: salada verde à vontade)' : `${porcaoCarb}g de arroz ou batata`;
+            let carbCafe = objetivo === 'emagrecimento' ? '1 fatia de pão integral ou mamão' : '2 fatias de pão integral ou aveia';
+
+            const html = `
+                <div class="meal">
+                    <h5>Café da Manhã</h5>
+                    <p>3 a 4 ovos inteiros mexidos + ${carbCafe} + Café preto sem açúcar.</p>
+                </div>
+                <div class="meal">
+                    <h5>Almoço</h5>
+                    <p>${porcaoProt}g de peito de frango ou patinho + ${carbText} + Legumes e azeite.</p>
+                </div>
+                <div class="meal">
+                    <h5>Lanche da Tarde</h5>
+                    <p>1 dose de Whey Protein + 1 fruta (maçã ou banana) + 15g de castanhas.</p>
+                </div>
+                <div class="meal">
+                    <h5>Jantar</h5>
+                    <p>${porcaoProt}g de peixe ou frango + Salada completa + ${objetivo === 'emagrecimento' ? 'Sem carboidrato complexo' : (porcaoCarb/2) + 'g de carboidrato'}.</p>
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+
+        // ===================== NOVA FUNÇÃO: Calculadora IMC & Riscos =====================
+        function calcIMC(e) {
+            e.preventDefault();
+            const peso = parseFloat(document.getElementById('imc-peso').value);
+            const alturaCm = parseFloat(document.getElementById('imc-altura').value);
+            const sexo = document.getElementById('imc-sexo').value;
+            const idade = parseInt(document.getElementById('imc-idade').value);
+
+            const alturaM = alturaCm / 100;
+            const imc = peso / (alturaM * alturaM);
+            
+            // Classificação IMC
+            let classificacao = '';
+            let cor = '';
+            if (imc < 18.5) { classificacao = 'Baixo peso'; cor = '#3498db'; }
+            else if (imc < 25) { classificacao = 'Peso normal'; cor = '#2ecc71'; }
+            else if (imc < 30) { classificacao = 'Sobrepeso'; cor = '#f1c40f'; }
+            else { classificacao = 'Obesidade'; cor = '#e74c3c'; }
+
+            // Peso ideal aproximado (fórmula Devine)
+            let pesoIdeal = 0;
+            if (sexo === 'm') pesoIdeal = 50 + 2.3 * ((alturaCm / 2.54) - 60);
+            else pesoIdeal = 45.5 + 2.3 * ((alturaCm / 2.54) - 60);
+
+            // Risco à saúde
+            let riscoHTML = '';
+            if (imc >= 30) {
+                riscoHTML = `<strong style="color:#e74c3c;">⚠️ Risco elevado de doenças cardiovasculares, diabetes tipo 2 e problemas articulares.</strong>`;
+            } else if (imc >= 25) {
+                riscoHTML = `<strong style="color:#f1c40f;">⚠️ Risco moderado. Recomendamos atenção à perda de gordura abdominal.</strong>`;
+            } else {
+                riscoHTML = `<strong style="color:#2ecc71;">✅ Risco baixo. Parabéns! Mantenha o estilo de vida saudável.</strong>`;
+            }
+
+            // Dicas personalizadas
+            const dicasHTML = `
+                <li><i class="fa-solid fa-check-circle" style="color:var(--secondary);"></i> Reduza 500 kcal/dia para perder 0,5 kg por semana</li>
+                <li><i class="fa-solid fa-check-circle" style="color:var(--secondary);"></i> Combine Tirzepatida com treino de força 3x por semana</li>
+                <li><i class="fa-solid fa-check-circle" style="color:var(--secondary);"></i> Beba pelo menos ${Math.round(peso * 35 / 1000)} litros de água por dia</li>
+                <li><i class="fa-solid fa-check-circle" style="color:var(--secondary);"></i> Durma 7-9 horas para regular hormônios do apetite</li>
+            `;
+
+            // Preencher resultados
+            document.getElementById('imc-val').innerText = imc.toFixed(1);
+            document.getElementById('imc-class').innerHTML = `<span style="color:${cor}">${classificacao}</span>`;
+            document.getElementById('peso-ideal').innerText = pesoIdeal.toFixed(1);
+            document.getElementById('risk-alert-imc').innerHTML = riscoHTML;
+            document.getElementById('dicas-imc').innerHTML = dicasHTML;
+            
+            document.getElementById('res-imc').classList.add('show');
+        }
+
+        // ===================== NOVA FUNÇÃO: Composição Corporal (Fórmula Marinha EUA) =====================
+        function toggleHipField() {
+            const sexo = document.getElementById('bio-sexo').value;
+            const hipGroup = document.getElementById('hip-group');
+            if (sexo === 'f') {
+                hipGroup.style.display = 'block';
+            } else {
+                hipGroup.style.display = 'none';
+            }
+        }
+
+        function calcBio(e) {
+            e.preventDefault();
+            const peso = parseFloat(document.getElementById('bio-peso').value);
+            const alturaCm = parseFloat(document.getElementById('bio-altura').value);
+            const pescoco = parseFloat(document.getElementById('bio-pescoco').value);
+            const cintura = parseFloat(document.getElementById('bio-cintura').value);
+            const sexo = document.getElementById('bio-sexo').value;
+            let quadril = 0;
+            if (sexo === 'f') quadril = parseFloat(document.getElementById('bio-quadril').value) || 0;
+
+            let bf = 0;
+            if (sexo === 'm') {
+                // Fórmula Homens Marinha EUA
+                bf = 86.010 * Math.log10(cintura - pescoco) - 70.041 * Math.log10(alturaCm) + 36.76;
+            } else {
+                // Fórmula Mulheres Marinha EUA
+                bf = 163.205 * Math.log10(cintura + quadril - pescoco) - 97.684 * Math.log10(alturaCm) - 78.387;
+            }
+
+            // Limites realistas
+            bf = Math.max(3, Math.min(bf, 50));
+
+            const massaGorda = (bf / 100) * peso;
+            const massaMagra = peso - massaGorda;
+            const aguaCorporal = massaMagra * 0.73; // ~73% da massa magra é água
+
+            // Classificação
+            let classificacao = '';
+            let corClass = '';
+            if (sexo === 'm') {
+                if (bf <= 13) { classificacao = 'Atleta'; corClass = '#2ecc71'; }
+                else if (bf <= 17) { classificacao = 'Bom'; corClass = '#27ae60'; }
+                else if (bf <= 24) { classificacao = 'Médio'; corClass = '#f1c40f'; }
+                else { classificacao = 'Alto'; corClass = '#e74c3c'; }
+            } else {
+                if (bf <= 23) { classificacao = 'Bom'; corClass = '#27ae60'; }
+                else if (bf <= 30) { classificacao = 'Médio'; corClass = '#f1c40f'; }
+                else { classificacao = 'Alto'; corClass = '#e74c3c'; }
+            }
+
+            // Risco
+            let riscoHTML = '';
+            if (bf > 30 && sexo === 'm' || bf > 35 && sexo === 'f') {
+                riscoHTML = `⚠️ <strong>Risco elevado</strong> de doenças metabólicas, fadiga crônica e inflamação.`;
+            } else if (bf > 24 && sexo === 'm' || bf > 30 && sexo === 'f') {
+                riscoHTML = `⚠️ Risco moderado. Foque na redução de gordura visceral.`;
+            } else {
+                riscoHTML = `✅ Composição corporal saudável. Continue assim!`;
+            }
+
+            // Sintomas comuns
+            const sintomasHTML = `
+                <li><i class="fa-solid fa-check-circle" style="color:#e74c3c;"></i> Cansaço constante</li>
+                <li><i class="fa-solid fa-check-circle" style="color:#e74c3c;"></i> Falta de energia ao longo do dia</li>
+                <li><i class="fa-solid fa-check-circle" style="color:#e74c3c;"></i> Dores articulares frequentes</li>
+                <li><i class="fa-solid fa-check-circle" style="color:#e74c3c;"></i> Sono ruim ou insônia</li>
+            `;
+
+            // Preencher
+            document.getElementById('bf-val').innerHTML = `${bf.toFixed(1)}% <span style="font-size:1rem;color:${corClass};">(${classificacao})</span>`;
+            document.getElementById('bf-class').innerHTML = `<span style="color:${corClass}">${classificacao}</span>`;
+            document.getElementById('lean-val').innerText = massaMagra.toFixed(1) + ' kg';
+            document.getElementById('fat-val').innerText = massaGorda.toFixed(1) + ' kg';
+            document.getElementById('agua-corporal').innerText = aguaCorporal.toFixed(1);
+            document.getElementById('risk-alert-bio').innerHTML = riscoHTML;
+            document.getElementById('sintomas-bio').innerHTML = sintomasHTML;
+
+            document.getElementById('res-bio').classList.add('show');
+        }
+
+        // Função de download (simulada – em produção você colocaria links reais)
+        function downloadFile(filename) {
+            alert(`✅ Arquivo "${filename}" iniciado para download!\n\n(Em produção, este link levaria ao PDF real)`);
+            // Em produção: window.location.href = 'arquivos/' + filename;
+            return false;
+        }
+    </script>
+</body>
+</html>
